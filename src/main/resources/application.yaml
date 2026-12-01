@@ -1,0 +1,14 @@
+spring:
+  application:
+    name: ept-scolarite-api
+  datasource:
+    url: jdbc:mysql://localhost:3306/milia_scolarite
+    username: root
+    password: root@123
+    driver-class-name: com.mysql.cj.jdbc.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: create
+server:
+  port: 8090
