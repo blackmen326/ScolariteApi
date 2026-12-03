@@ -15,12 +15,26 @@ public class EtudiantService {
 
     private final EtudiantRepository etudiantRepository;
 
-    public List<Etudiant> getAllEtudiant(){
+    public List<Etudiant> getAllEtudiant() {
         return etudiantRepository.findAll();
     }
 
-    public Optional<Etudiant> findById(Integer id){
+    public Optional<Etudiant> findById(Integer id) {
         return etudiantRepository.findById(id);
     }
 
+    public void ajoutEtudiant(Etudiant e){
+        etudiantRepository.save(e);
+    }
+
+    public void updateEtudiant(Etudiant e){
+        etudiantRepository.save(e);
+    }
+
+    public void deleteEtudiant(Integer id){
+        etudiantRepository.deleteById(id);
+    }
+
 }
+
+
