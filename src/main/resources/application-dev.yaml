@@ -1,0 +1,9 @@
+
+tests:
+  nbEtudiants: 100
+
+scalirite:
+  responsable:
+    prenom: Salif
+    nom: Sène
+    email: ssene@ept.edu.sn

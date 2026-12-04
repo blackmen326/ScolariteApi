@@ -9,6 +9,22 @@ spring:
 
   jpa:
     hibernate:
-      ddl-auto: update
+      ddl-auto: create
+  profiles:
+    active:
+      - dev
 server:
   port: 8090
+
+  scolarite:
+    responsable:
+      prenom: madame
+      nom: Diallo
+      email: scolarite.responsable@ept.edu.sn
+
+logging:
+  level:
+    root: warn
+    sn:
+      edu:
+        ept: trace

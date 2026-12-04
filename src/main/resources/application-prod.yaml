@@ -1,0 +1,5 @@
+spring:
+  datasource:
+    url: jdbc:mysql://localhost:3306/milia_scolarite
+    username: ${DB_USER}
+    password: ${DB_PWD}

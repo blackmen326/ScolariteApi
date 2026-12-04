@@ -1,51 +1,91 @@
 package sn.edu.ept.milia.ScolariteApi.init;
 
 import lombok.RequiredArgsConstructor;
-import org.springframework.beans.factory.annotation.Autowired;
+import lombok.extern.slf4j.Slf4j;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.CommandLineRunner;
+import org.springframework.context.annotation.Profile;
+import org.springframework.core.annotation.Order;
 import org.springframework.stereotype.Component;
 import sn.edu.ept.milia.ScolariteApi.entities.Etudiant;
 import sn.edu.ept.milia.ScolariteApi.entities.Genre;
 import sn.edu.ept.milia.ScolariteApi.repositories.EtudiantRepository;
 
-import java.time.LocalDate;
-import java.time.LocalDateTime;
+import java.util.Random;
 
+@Slf4j
+@Order(4)
+@Profile({"dev", "test"})
 @RequiredArgsConstructor
-
 @Component
 public class InitEtudiant implements CommandLineRunner {
 
-
     private final EtudiantRepository etudiantRepository;
+    @Value("${tests.nbEtudiants}")
+    private Integer nbEtudiantsToCreate;
+
+    private Double tauxHomme=0.45;
+
+    private Double tauxSN=0.97;
 
     @Override
     public void run(String... args) throws Exception {
 
-        Long nbEtudiant = etudiantRepository.count();
-        System.out.println("Nombre d'etudiant en base de données : " + nbEtudiant);
+        log.debug("Début Initialisation des étudiants");
 
-        if (nbEtudiant == 0) {
-            System.out.println("Initialisation des etudiants");
-            Etudiant e1 = new Etudiant();
-            Etudiant e2 = new Etudiant();
-            e1.setNom("Gueye");
-            e1.setPrenom("Samba");
-            e1.setAdresse("Thies");
-            e1.setDateNaiss(LocalDate.of(2002, 10, 26));
-            e1.setGenre(Genre.MASCULIN);
-            e1.setDateModification(LocalDateTime.now());
-            etudiantRepository.save(e1);
-            System.out.println("Enregistrement de l'etudiant 1 réussie !!!");
-            System.out.println("--------------------------------------------------");
-            e2.setNom("Diop");
-            e2.setPrenom("Abdoul");
-            e2.setAdresse("Thies");
-            e2.setDateNaiss(LocalDate.of(2002, 10, 26));
-            e2.setGenre(Genre.MASCULIN);
-            e2.setDateModification(LocalDateTime.now());
-            etudiantRepository.save(e2);
-            System.out.println("Enregistrement de l'etudiant 2 réussie !!!");
+        long nbEtudiantEnBase = etudiantRepository.count();
+        log.info("Le nombre d'étudiants en base est : {}",nbEtudiantEnBase);
+        if(nbEtudiantEnBase==0) {
+            log.warn("Pas d'étudiant en base de données");
+            log.warn("Début creation automatique de {} étudiants",nbEtudiantsToCreate);
+            for (int i = 0; i < nbEtudiantsToCreate; i++) {
+                Etudiant e=generateEtudiant();
+                etudiantRepository.save(e);
+                log.info("etudiant genere : {}",e);
+            }
+        }else{
+            log.warn("Il existe deja des etudiant en base, pas d'initialisation");
         }
     }
+
+    private Etudiant generateEtudiant() {
+        log.debug("Creation aleatoire d'un etudiant");
+        Etudiant e = new Etudiant();
+        String[] nomsTab;
+        String[] prenomsTab;
+        Genre genre;
+        if(Math.random()<tauxSN){
+            e.setIsSenegalais(true);
+            nomsTab=DataGenUtils.NOMS_SN;
+            if(Math.random()<tauxHomme){
+                prenomsTab=DataGenUtils.PRENOMS_H_SN;
+                genre=Genre.MASCULIN;
+            }else{
+                prenomsTab=DataGenUtils.PRENOMS_F_SN;
+                genre=Genre.FEMININ;
+            }
+        }else{
+            e.setIsSenegalais(false);
+            nomsTab=DataGenUtils.NOMS_AFR;
+            if(Math.random()<tauxHomme){
+                prenomsTab=DataGenUtils.PRENOMS_H_AFR;
+                genre=Genre.MASCULIN;
+            }else{
+                prenomsTab=DataGenUtils.PRENOMS_F_AFR;
+                genre=Genre.FEMININ;
+            }
+        }
+        e.setPrenom(randomValue(prenomsTab));
+        e.setNom(randomValue(nomsTab));
+        e.setGenre(genre);
+        return e;
+    }
+
+    private String randomValue(String[] tab){
+        Random random=new Random();
+        int pos=random.nextInt(tab.length);
+        return tab[pos];
+    }
+
+
 }
