@@ -118,7 +118,7 @@ public class InitEtudiant implements CommandLineRunner {
     private List<String> emails = new ArrayList<>();
 
     private String genererEmail(String nom, String prenom) {
-        String champs1 = prenom.substring(0, 1) + nom;
+        String champs1 = prenom.charAt(0) + nom;
         champs1 = champs1.replaceAll("\\s+", "").toLowerCase();
         String email = champs1 + "@ept.edu.sn";
         int i = 1;
