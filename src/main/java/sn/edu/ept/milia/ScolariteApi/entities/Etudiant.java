@@ -54,9 +54,17 @@ public class Etudiant {
 
     private Boolean isSenegalais;
 
+    @Schema(
+            description = "Email de l'étudiant ",
+            example = "nom.prenom@ept.edu.sn"
+    )
+    private String email;
+
+    private String motDePasse;
+
     @Override
     public String toString() {
-        return "id="+id+" prenom:"+prenom+" senegalais="+isSenegalais+" genre="+genre;
+        return "id: "+id+" ; prenom: " +prenom+" ; date_naissance: "+dateNaiss+ " ; senegalais= "+isSenegalais+" ; genre= "+genre+" ; email : "+email+ " ; mot de passe :"+motDePasse;
     }
 
 }

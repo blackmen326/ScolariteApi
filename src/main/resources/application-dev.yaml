@@ -1,6 +1,7 @@
-
 tests:
-  nbEtudiants: 100
+  nbEtudiants: ${nbEtudiants_dev}
+  tauxHomme: ${tauxHomme}
+  tauxSN: ${tauxSN}
 
 scalirite:
   responsable:

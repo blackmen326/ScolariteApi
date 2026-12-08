@@ -2,6 +2,12 @@ package sn.edu.ept.milia.ScolariteApi.init;
 
 public class DataGenUtils {
 
+    public static final Integer[] JOUR_DU_MOIS = {
+            1, 2, 3, 4, 5, 6, 7, 8, 9, 10,
+            11, 12, 13, 14, 15, 16, 17, 18, 19, 20,
+            21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31
+    };
+
     public static final String[] PRENOMS_H_SN = {
             "Mamadou", "Amadou", "Moussa", "Ibrahima", "Ousmane",
             "Cheikh", "Abdoulaye", "Modou", "Malick", "Serigne",
@@ -55,7 +61,6 @@ public class DataGenUtils {
             "Fatou Binetou", "Mame Khady", "Ndeye Astou", "Sokhna Fatou",
             "Awa Ndiaye", "Mame Diarra", "Khadija", "Mame Seynabou",
             "Aminata Sow", "Ndeye Marième", "Sokhna Rokhaya",
-
             "Aïssatou", "Mame Fatou", "Ndeye Awa", "Sokhna Aminata",
             "Fatou Kiné", "Mame Bineta", "Ndeye Sokhna", "Awa Diop",
             "Mame Yacine", "Sokhna Astou", "Ndeye Khady", "Fatoumata",
