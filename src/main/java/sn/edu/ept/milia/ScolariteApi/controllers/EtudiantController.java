@@ -1,10 +1,7 @@
 package sn.edu.ept.milia.ScolariteApi.controllers;
 
-import io.swagger.v3.oas.annotations.media.Schema;
-import jdk.jfr.Name;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
-import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import sn.edu.ept.milia.ScolariteApi.entities.Etudiant;
 import sn.edu.ept.milia.ScolariteApi.services.EtudiantService;
@@ -20,8 +17,8 @@ public class EtudiantController {
     private final EtudiantService etudiantService;
 
     @GetMapping
-    public List<Etudiant> getAll(){
-        return etudiantService.getAllEtudiant();
+    public List<Etudiant> getAll(@RequestParam(required = false) String search){
+        return etudiantService.search(search);
     }
 
     @ResponseStatus(HttpStatus.OK)

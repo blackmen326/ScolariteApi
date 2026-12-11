@@ -48,10 +48,10 @@ public class InitEtudiant implements CommandLineRunner {
             for (int i = 0; i < nbEtudiantsToCreate; i++) {
                 Etudiant e=generateEtudiant();
                 etudiantRepository.save(e);
-                log.info("etudiant genere : {}",e);
+                log.info("Etudiant généré : {}",e);
             }
         }else{
-            log.warn("Il existe deja des etudiant en base, pas d'initialisation");
+            log.warn("Il existe déja des étudiant en base, pas d'initialisation");
         }
     }
 
@@ -87,6 +87,7 @@ public class InitEtudiant implements CommandLineRunner {
         String nomEtudiant = randomValue(nomsTab);
         e.setNom(nomEtudiant);
         e.setDateNaiss(genererDateNaissance());
+
         e.setGenre(genre);
         e.setEmail(genererEmail(nomEtudiant,prenomEtudiant));
         e.setMotDePasse(genererMotDePasse());
@@ -120,6 +121,12 @@ public class InitEtudiant implements CommandLineRunner {
     private String genererEmail(String nom, String prenom) {
         String champs1 = prenom.charAt(0) + nom;
         champs1 = champs1.replaceAll("\\s+", "").toLowerCase();
+        champs1 = champs1.replaceAll("[éèê]", "e");
+        champs1 = champs1.replaceAll("[â]", "a");
+        champs1 = champs1.replaceAll("[ô]", "o");
+        champs1 = champs1.replaceAll("[î]", "i");
+
+
         String email = champs1 + "@ept.edu.sn";
         int i = 1;
         while (emails.contains(email)) {
@@ -138,7 +145,6 @@ public class InitEtudiant implements CommandLineRunner {
             int index = (int) (Math.random() * caracteres.length());
             password += caracteres.charAt(index);
         }
-
         return password;
     }
 

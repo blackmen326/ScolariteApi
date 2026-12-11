@@ -12,7 +12,7 @@ spring:
       ddl-auto: create
   profiles:
     active:
-      - test
+      - dev
 server:
   port: 8090
 
