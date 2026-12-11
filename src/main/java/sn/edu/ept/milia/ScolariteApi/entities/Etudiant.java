@@ -1,5 +1,6 @@
 package sn.edu.ept.milia.ScolariteApi.entities;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import io.swagger.v3.oas.annotations.media.Schema;
 import jakarta.persistence.*;
 import lombok.*;
@@ -21,24 +22,16 @@ public class Etudiant {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Integer id;
 
-    @Schema(
-            description = "Nom de l'étudiant",
-            example = "Gueye"
-    )
-
+    @Schema(description = "Nom de l'étudiant", example = "Gueye")
     private String nom;
 
-    @Schema(
-            description = "Prénom de l'étudiant",
-            example = "Samba"
-    )
+
+    @Schema(description = "Prénom de l'étudiant", example = "Samba")
     private String prenom;
 
-    @Schema(
-            description = "Adresse de l'étudiant",
-            example = "Thiés"
-    )
-    private String adresse;
+
+    @Embedded
+    private Contact contact;
 
     private LocalDate dateNaiss;
 
@@ -48,13 +41,6 @@ public class Etudiant {
     @Enumerated(EnumType.STRING)
     private Genre genre;
 
-    @Schema(
-            description = "Numero de telephone de l'étudiant ou d'un de ses parents",
-            example = "+221 XX XXX XX XX"
-    )
-    @Column(unique = true)
-    private String numeroTelephone;
-
     private LocalDateTime dateModification;
 
     private LocalDateTime dateCreation;
@@ -62,19 +48,18 @@ public class Etudiant {
     @Column(name = "senegalais", nullable = false)
     private Boolean isSenegalais;
 
-    @Schema(
-            description = "Email de l'étudiant ",
-            example = "nom.prenom@ept.edu.sn"
-    )
-    @Column(unique = true)
-    private String email;
-
     private String motDePasse;
+
+    @JsonIgnore
+    @OneToOne(mappedBy = "etudiant", fetch = FetchType.EAGER)
+    private Carte carte;
+
+
 
     @Override
     public String toString() {
         return "id: "+id+" ; prenom: " +prenom+" ; date_naissance: "+dateNaiss+
-                " ; senegalais= "+isSenegalais+" ; genre= "+genre+" ; email : "+email+
+                " ; senegalais= "+isSenegalais+" ; genre= "+genre+" ; email : "+contact.getEmail()+
                 " ; mot de passe :"+motDePasse;
     }
 

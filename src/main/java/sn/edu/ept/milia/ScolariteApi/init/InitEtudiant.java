@@ -7,16 +7,17 @@ import org.springframework.boot.CommandLineRunner;
 import org.springframework.context.annotation.Profile;
 import org.springframework.core.annotation.Order;
 import org.springframework.stereotype.Component;
+import sn.edu.ept.milia.ScolariteApi.entities.Carte;
+import sn.edu.ept.milia.ScolariteApi.entities.Contact;
 import sn.edu.ept.milia.ScolariteApi.entities.Etudiant;
 import sn.edu.ept.milia.ScolariteApi.entities.Genre;
+import sn.edu.ept.milia.ScolariteApi.repositories.CarteRepository;
 import sn.edu.ept.milia.ScolariteApi.repositories.EtudiantRepository;
 
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Locale;
 import java.util.Random;
-import java.util.concurrent.ThreadLocalRandom;
 
 @Slf4j
 @Order(4)
@@ -26,6 +27,9 @@ import java.util.concurrent.ThreadLocalRandom;
 public class InitEtudiant implements CommandLineRunner {
 
     private final EtudiantRepository etudiantRepository;
+
+    private final CarteRepository carteRepository;
+
     @Value("${tests.nbEtudiants}")
     private Integer nbEtudiantsToCreate;
 
@@ -53,6 +57,19 @@ public class InitEtudiant implements CommandLineRunner {
         }else{
             log.warn("Il existe déja des étudiant en base, pas d'initialisation");
         }
+
+        Etudiant eAvecCarte=generateEtudiant();
+        LocalDate debut = LocalDate.now();
+        LocalDate fin = LocalDate.of(2027,11,13);
+        Carte carte = Carte.builder()
+                .numero("2026AER")
+                .dateEmission(debut)
+                .dateExpiration(fin)
+                .etudiant(eAvecCarte)
+                .build();
+
+        etudiantRepository.save(eAvecCarte);
+        carteRepository.save(carte);
     }
 
     private Etudiant generateEtudiant() {
@@ -89,8 +106,10 @@ public class InitEtudiant implements CommandLineRunner {
         e.setDateNaiss(genererDateNaissance());
 
         e.setGenre(genre);
-        e.setEmail(genererEmail(nomEtudiant,prenomEtudiant));
-        e.setMotDePasse(genererMotDePasse());
+        Contact contact = new Contact();
+        contact.setEmail(genererEmail(nomEtudiant,prenomEtudiant));
+        e.setContact(contact);
+        e.setMotDePasse("Change it");
         return e;
     }
 
